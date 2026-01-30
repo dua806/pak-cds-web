@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pak-CDS | Offline AI Medication Safety</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    .stat-bar {
+      animation: fillBar 1.5s ease-out forwards;
+    }
+    @keyframes fillBar {
+      from { width: 0; }
+    }
+    .pulse-dot {
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .fade-in {
+      animation: fadeIn 0.8s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="w-full h-full overflow-auto" style="background-color: #F8F9FA;"><!-- Navigation -->
+   <nav class="w-full px-6 py-4 flex justify-between items-center" style="background-color: #FFFFFF; border-bottom: 1px solid #E5E7EB;">
+    <div class="flex items-center gap-3">
+     <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);">
+      <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /> <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" /> <path d="m18 15-2-2" /> <path d="m15 18-2-2" />
+      </svg>
+     </div><span class="text-xl font-bold" style="color: #2D3748;">Pak-CDS</span>
+    </div>
+    <div class="hidden md:flex items-center gap-8"><a href="#why" class="text-sm font-medium hover:opacity-70 transition-opacity" style="color: #4A5568;">Why Pakistan</a> <a href="#technology" class="text-sm font-medium hover:opacity-70 transition-opacity" style="color: #4A5568;">Technology</a> <a href="#results" class="text-sm font-medium hover:opacity-70 transition-opacity" style="color: #4A5568;">Results</a>
+    </div>
+   </nav><!-- Hero Section -->
+   <section class="w-full px-6 py-16 md:py-24 fade-in" style="background: linear-gradient(180deg, #FFFFFF 0%, #F8F9FA 100%);">
+    <div class="max-w-6xl mx-auto">
+     <div class="flex flex-col lg:flex-row items-center gap-12">
+      <div class="flex-1 text-center lg:text-left">
+       <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background-color: rgba(196, 30, 58, 0.1);"><span class="w-2 h-2 rounded-full pulse-dot" style="background-color: #C41E3A;"></span> <span class="text-sm font-medium" style="color: #C41E3A;">100% Offline • Zero Internet Required</span>
+       </div>
+       <h1 id="hero-title" class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" style="color: #2D3748;">AI-Powered <span class="gradient-text">Medication Safety</span> for Pakistan</h1>
+       <p id="hero-subtitle" class="text-lg md:text-xl mb-8 max-w-2xl" style="color: #718096;">Clinical Decision Support that works without internet, designed for rural clinics where connectivity is unreliable but patient safety is paramount.</p>
+       <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"><button class="px-8 py-4 rounded-xl font-semibold text-white transition-all hover:shadow-lg hover:scale-105" style="background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);"> Learn More </button> <button class="px-8 py-4 rounded-xl font-semibold transition-all hover:shadow-md" style="background-color: #FFFFFF; color: #2D3748; border: 2px solid #E5E7EB;"> View Research </button>
+       </div>
+      </div>
+      <div class="flex-1 relative">
+       <div class="relative w-full max-w-md mx-auto"><!-- Phone mockup -->
+        <div class="rounded-3xl p-6 shadow-2xl" style="background-color: #FFFFFF; border: 8px solid #2D3748;">
+         <div class="flex items-center justify-between mb-4"><span class="text-xs font-medium" style="color: #718096;">Pak-CDS v1.0</span>
+          <div class="flex items-center gap-1">
+           <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /> <polyline points="22 4 12 14.01 9 11.01" />
+           </svg><span class="text-xs" style="color: #10B981;">Offline Ready</span>
+          </div>
+         </div>
+         <div class="p-4 rounded-xl mb-3" style="background-color: #FEF2F2; border-left: 4px solid #C41E3A;">
+          <div class="flex items-start gap-3">
+           <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#C41E3A" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /> <line x1="12" y1="9" x2="12" y2="13" /> <line x1="12" y1="17" x2="12.01" y2="17" />
+           </svg>
+           <div>
+            <p class="text-sm font-semibold" style="color: #C41E3A;">Drug Interaction Alert</p>
+            <p class="text-xs mt-1" style="color: #991B1B;">Warfarin + Aspirin: High bleeding risk</p>
+           </div>
+          </div>
+         </div>
+         <div class="p-4 rounded-xl" style="background-color: #F0FDF4; border-left: 4px solid #10B981;">
+          <div class="flex items-start gap-3">
+           <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /> <polyline points="22 4 12 14.01 9 11.01" />
+           </svg>
+           <div>
+            <p class="text-sm font-semibold" style="color: #10B981;">Paracetamol 500mg</p>
+            <p class="text-xs mt-1" style="color: #166534;">No interactions found</p>
+           </div>
+          </div>
+         </div>
+        </div><!-- Decorative elements -->
+        <div class="absolute -top-4 -right-4 w-24 h-24 rounded-full opacity-20" style="background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);"></div>
+        <div class="absolute -bottom-4 -left-4 w-16 h-16 rounded-full opacity-10" style="background-color: #2D3748;"></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Stats Bar -->
+   <section class="w-full px-6 py-8" style="background-color: #2D3748;">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+     <div>
+      <p class="text-3xl md:text-4xl font-bold text-white">2.5KB</p>
+      <p class="text-sm mt-1" style="color: #A0AEC0;">Model Size</p>
+     </div>
+     <div>
+      <p class="text-3xl md:text-4xl font-bold text-white">100%</p>
+      <p class="text-sm mt-1" style="color: #A0AEC0;">Offline Capable</p>
+     </div>
+     <div>
+      <p class="text-3xl md:text-4xl font-bold text-white">220M+</p>
+      <p class="text-sm mt-1" style="color: #A0AEC0;">People to Serve</p>
+     </div>
+     <div>
+      <p class="text-3xl md:text-4xl font-bold text-white">&lt;1s</p>
+      <p class="text-sm mt-1" style="color: #A0AEC0;">Response Time</p>
+     </div>
+    </div>
+   </section><!-- Why Pakistan Section -->
+   <section id="why" class="w-full px-6 py-16 md:py-24" style="background-color: #FFFFFF;">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background-color: rgba(196, 30, 58, 0.1); color: #C41E3A;">The Challenge</span>
+      <h2 id="why-title" class="text-3xl md:text-4xl font-bold mb-4" style="color: #2D3748;">Why Pakistan Needs Pak-CDS</h2>
+      <p class="text-lg max-w-3xl mx-auto" style="color: #718096;">Understanding the unique healthcare challenges that make offline AI essential for medication safety.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8"><!-- Card 1 -->
+      <div class="card-hover rounded-2xl p-8" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
+       <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);">
+        <svg width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold mb-3" style="color: #2D3748;">Brand Name Confusion</h3>
+       <p class="mb-4" style="color: #718096;">The same drug is sold under 50+ different brand names in Pakistan, creating dangerous confusion for healthcare providers.</p>
+       <div class="p-4 rounded-xl" style="background-color: #FFFFFF;">
+        <p class="text-sm font-medium mb-2" style="color: #2D3748;">Example: Paracetamol</p>
+        <div class="flex flex-wrap gap-2"><span class="px-2 py-1 rounded text-xs" style="background-color: #FEF2F2; color: #C41E3A;">Panadol</span> <span class="px-2 py-1 rounded text-xs" style="background-color: #FEF2F2; color: #C41E3A;">Disprol</span> <span class="px-2 py-1 rounded text-xs" style="background-color: #FEF2F2; color: #C41E3A;">Calpol</span> <span class="px-2 py-1 rounded text-xs" style="background-color: #E5E7EB; color: #718096;">+47 more</span>
+        </div>
+       </div>
+      </div><!-- Card 2 -->
+      <div class="card-hover rounded-2xl p-8" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
+       <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);">
+        <svg width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="2" x2="22" y1="2" y2="22" /> <path d="M8.5 16.5a5 5 0 0 1 7 0" /> <path d="M2 8.82a15 15 0 0 1 4.17-2.65" /> <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76" /> <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68" /> <path d="M5 13a10 10 0 0 1 5.24-2.76" /> <line x1="12" x2="12.01" y1="20" y2="20" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold mb-3" style="color: #2D3748;">No Internet Access</h3>
+       <p class="mb-4" style="color: #718096;">63% of Pakistan's population lives in rural areas where internet connectivity is unreliable or completely unavailable.</p>
+       <div class="p-4 rounded-xl" style="background-color: #FFFFFF;">
+        <div class="flex items-center justify-between mb-2"><span class="text-sm" style="color: #718096;">Rural Coverage</span> <span class="text-sm font-semibold" style="color: #C41E3A;">Only 21%</span>
+        </div>
+        <div class="w-full h-2 rounded-full" style="background-color: #E5E7EB;">
+         <div class="h-2 rounded-full stat-bar" style="width: 21%; background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);"></div>
+        </div>
+       </div>
+      </div><!-- Card 3 -->
+      <div class="card-hover rounded-2xl p-8" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
+       <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);">
+        <svg width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold mb-3" style="color: #2D3748;">Undertrained Staff</h3>
+       <p class="mb-4" style="color: #718096;">Rural health centers are often staffed by community health workers with limited pharmacology training.</p>
+       <div class="p-4 rounded-xl" style="background-color: #FFFFFF;">
+        <div class="space-y-2">
+         <div class="flex items-center gap-2">
+          <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="#C41E3A" stroke-width="2"><polyline points="20 6 9 17 4 12" />
+          </svg><span class="text-sm" style="color: #718096;">Real-time drug interaction checks</span>
+         </div>
+         <div class="flex items-center gap-2">
+          <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="#C41E3A" stroke-width="2"><polyline points="20 6 9 17 4 12" />
+          </svg><span class="text-sm" style="color: #718096;">Dosage recommendations</span>
+         </div>
+         <div class="flex items-center gap-2">
+          <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="#C41E3A" stroke-width="2"><polyline points="20 6 9 17 4 12" />
+          </svg><span class="text-sm" style="color: #718096;">Contraindication alerts</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Technology Section -->
+   <section id="technology" class="w-full px-6 py-16 md:py-24" style="background-color: #F8F9FA;">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background-color: rgba(196, 30, 58, 0.1); color: #C41E3A;">The Solution</span>
+      <h2 id="tech-title" class="text-3xl md:text-4xl font-bold mb-4" style="color: #2D3748;">Edge AI Technology</h2>
+      <p class="text-lg max-w-3xl mx-auto" style="color: #718096;">A revolutionary approach to clinical decision support that runs entirely on-device.</p>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+       <div class="rounded-2xl p-8 mb-6" style="background-color: #FFFFFF; border: 1px solid #E5E7EB;">
+        <div class="flex items-center gap-4 mb-6">
+         <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background-color: #2D3748;"><span class="text-white font-bold">TF</span>
+         </div>
+         <div>
+          <h3 class="font-bold" style="color: #2D3748;">TensorFlow Lite Model</h3>
+          <p class="text-sm" style="color: #718096;">Optimized for mobile deployment</p>
+         </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+         <div class="p-4 rounded-xl text-center" style="background-color: #F8F9FA;">
+          <p class="text-2xl font-bold" style="color: #C41E3A;">2.5KB</p>
+          <p class="text-xs mt-1" style="color: #718096;">Total Model Size</p>
+         </div>
+         <div class="p-4 rounded-xl text-center" style="background-color: #F8F9FA;">
+          <p class="text-2xl font-bold" style="color: #C41E3A;">~50ms</p>
+          <p class="text-xs mt-1" style="color: #718096;">Inference Time</p>
+         </div>
+        </div>
+       </div>
+       <div class="space-y-4">
+        <div class="flex items-start gap-4 p-4 rounded-xl" style="background-color: #FFFFFF; border: 1px solid #E5E7EB;">
+         <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background-color: #F0FDF4;">
+          <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /> <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+         </div>
+         <div>
+          <h4 class="font-semibold" style="color: #2D3748;">No Cloud Required</h4>
+          <p class="text-sm" style="color: #718096;">All processing happens locally on the device</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-4 p-4 rounded-xl" style="background-color: #FFFFFF; border: 1px solid #E5E7EB;">
+         <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background-color: #F0FDF4;">
+          <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /> <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+         </div>
+         <div>
+          <h4 class="font-semibold" style="color: #2D3748;">Privacy First</h4>
+          <p class="text-sm" style="color: #718096;">Patient data never leaves the device</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-4 p-4 rounded-xl" style="background-color: #FFFFFF; border: 1px solid #E5E7EB;">
+         <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background-color: #F0FDF4;">
+          <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /> <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+         </div>
+         <div>
+          <h4 class="font-semibold" style="color: #2D3748;">Works Anywhere</h4>
+          <p class="text-sm" style="color: #718096;">Function in any environment without connectivity</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="rounded-2xl p-8" style="background-color: #2D3748;">
+       <h3 class="text-xl font-bold text-white mb-6">How It Works</h3>
+       <div class="space-y-6">
+        <div class="flex items-start gap-4">
+         <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold text-sm" style="background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);">
+          1
+         </div>
+         <div>
+          <h4 class="font-semibold text-white">Input Drug Names</h4>
+          <p class="text-sm" style="color: #A0AEC0;">Enter any combination of brand or generic names</p>
+         </div>
+        </div>
+        <div class="w-0.5 h-8 ml-4" style="background-color: #4A5568;"></div>
+        <div class="flex items-start gap-4">
+         <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold text-sm" style="background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);">
+          2
+         </div>
+         <div>
+          <h4 class="font-semibold text-white">Local AI Processing</h4>
+          <p class="text-sm" style="color: #A0AEC0;">TFLite model analyzes interactions instantly</p>
+         </div>
+        </div>
+        <div class="w-0.5 h-8 ml-4" style="background-color: #4A5568;"></div>
+        <div class="flex items-start gap-4">
+         <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold text-sm" style="background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);">
+          3
+         </div>
+         <div>
+          <h4 class="font-semibold text-white">Clear Alerts</h4>
+          <p class="text-sm" style="color: #A0AEC0;">Color-coded warnings with clinical guidance</p>
+         </div>
+        </div>
+        <div class="w-0.5 h-8 ml-4" style="background-color: #4A5568;"></div>
+        <div class="flex items-start gap-4">
+         <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold text-sm" style="background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);">
+          4
+         </div>
+         <div>
+          <h4 class="font-semibold text-white">Safe Prescribing</h4>
+          <p class="text-sm" style="color: #A0AEC0;">Make informed decisions with confidence</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Results Section -->
+   <section id="results" class="w-full px-6 py-16 md:py-24" style="background-color: #FFFFFF;">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-4" style="background-color: rgba(196, 30, 58, 0.1); color: #C41E3A;">Validation</span>
+      <h2 id="results-title" class="text-3xl md:text-4xl font-bold mb-4" style="color: #2D3748;">Healthcare Professional Survey</h2>
+      <p class="text-lg max-w-3xl mx-auto" style="color: #718096;">Results from our survey of doctors, pharmacists, and nurses across Pakistan.</p>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8 mb-12"><!-- Survey Result 1 -->
+      <div class="rounded-2xl p-8" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
+       <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold" style="color: #2D3748;">"Would you use this tool?"</h3><span class="text-3xl font-bold" style="color: #C41E3A;">94%</span>
+       </div>
+       <div class="w-full h-4 rounded-full mb-4" style="background-color: #E5E7EB;">
+        <div class="h-4 rounded-full stat-bar" style="width: 94%; background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);"></div>
+       </div>
+       <p class="text-sm" style="color: #718096;">Healthcare professionals who indicated they would use Pak-CDS in their practice</p>
+      </div><!-- Survey Result 2 -->
+      <div class="rounded-2xl p-8" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
+       <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold" style="color: #2D3748;">"Offline is essential"</h3><span class="text-3xl font-bold" style="color: #C41E3A;">87%</span>
+       </div>
+       <div class="w-full h-4 rounded-full mb-4" style="background-color: #E5E7EB;">
+        <div class="h-4 rounded-full stat-bar" style="width: 87%; background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);"></div>
+       </div>
+       <p class="text-sm" style="color: #718096;">Respondents who said offline capability is critical for their work environment</p>
+      </div><!-- Survey Result 3 -->
+      <div class="rounded-2xl p-8" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
+       <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold" style="color: #2D3748;">"Trust AI recommendations"</h3><span class="text-3xl font-bold" style="color: #C41E3A;">76%</span>
+       </div>
+       <div class="w-full h-4 rounded-full mb-4" style="background-color: #E5E7EB;">
+        <div class="h-4 rounded-full stat-bar" style="width: 76%; background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);"></div>
+       </div>
+       <p class="text-sm" style="color: #718096;">Professionals who trust AI-based clinical decision support tools</p>
+      </div><!-- Survey Result 4 -->
+      <div class="rounded-2xl p-8" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
+       <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold" style="color: #2D3748;">"Experience drug confusion"</h3><span class="text-3xl font-bold" style="color: #C41E3A;">82%</span>
+       </div>
+       <div class="w-full h-4 rounded-full mb-4" style="background-color: #E5E7EB;">
+        <div class="h-4 rounded-full stat-bar" style="width: 82%; background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);"></div>
+       </div>
+       <p class="text-sm" style="color: #718096;">Report confusion due to multiple brand names for the same medication</p>
+      </div>
+     </div><!-- Testimonials -->
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl p-6" style="background-color: #2D3748;">
+       <div class="flex items-center gap-1 mb-4">
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="#FBBF24">
+         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="#FBBF24">
+         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="#FBBF24">
+         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="#FBBF24">
+         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="#FBBF24">
+         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+       </div>
+       <p class="text-white text-sm mb-4">"This would save lives in rural clinics where we have no internet for days."</p>
+       <p class="text-sm font-semibold text-white">Dr. Fatima A.</p>
+       <p class="text-xs" style="color: #A0AEC0;">Rural Health Center, Sindh</p>
+      </div>
+      <div class="rounded-2xl p-6" style="background-color: #2D3748;">
+       <div class="flex items-center gap-1 mb-4">
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="#FBBF24">
+         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="#FBBF24">
+         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="#FBBF24">
+         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="#FBBF24">
+         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="#FBBF24">
+         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+       </div>
+       <p class="text-white text-sm mb-4">"Brand name confusion is a daily struggle. A tool like this is exactly what we need."</p>
+       <p class="text-sm font-semibold text-white">Ahmed K., PharmD</p>
+       <p class="text-xs" style="color: #A0AEC0;">Community Pharmacy, Lahore</p>
+      </div>
+      <div class="rounded-2xl p-6" style="background-color: #2D3748;">
+       <div class="flex items-center gap-1 mb-4">
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="#FBBF24">
+         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="#FBBF24">
+         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="#FBBF24">
+         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="#FBBF24">
+         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="#FBBF24">
+         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+       </div>
+       <p class="text-white text-sm mb-4">"The small model size means it can run on basic Android phones our nurses use."</p>
+       <p class="text-sm font-semibold text-white">Nurse Coordinator</p>
+       <p class="text-xs" style="color: #A0AEC0;">District Hospital, Punjab</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- CTA Section -->
+   <section class="w-full px-6 py-16" style="background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);">
+    <div class="max-w-4xl mx-auto text-center">
+     <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Improve Medication Safety?</h2>
+     <p class="text-lg text-white opacity-90 mb-8">Join us in bringing AI-powered clinical decision support to every corner of Pakistan.</p>
+     <div class="flex flex-col sm:flex-row gap-4 justify-center"><button class="px-8 py-4 rounded-xl font-semibold transition-all hover:shadow-lg hover:scale-105" style="background-color: #FFFFFF; color: #C41E3A;"> Get Involved </button> <button class="px-8 py-4 rounded-xl font-semibold text-white transition-all hover:opacity-80" style="border: 2px solid white;"> Read the Research </button>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="w-full px-6 py-8" style="background-color: #2D3748;">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+     <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);">
+       <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+       </svg>
+      </div><span class="text-white font-semibold">Pak-CDS</span>
+     </div>
+     <p class="text-sm" style="color: #A0AEC0;">© 2024 Pak-CDS. Advancing medication safety through Edge AI.</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      hero_title: 'AI-Powered <span class="gradient-text">Medication Safety</span> for Pakistan',
+      hero_subtitle: 'Clinical Decision Support that works without internet, designed for rural clinics where connectivity is unreliable but patient safety is paramount.',
+      why_title: 'Why Pakistan Needs Pak-CDS',
+      tech_title: 'Edge AI Technology',
+      results_title: 'Healthcare Professional Survey',
+      background_color: '#F8F9FA',
+      surface_color: '#FFFFFF',
+      text_color: '#2D3748',
+      primary_action_color: '#C41E3A',
+      secondary_text_color: '#718096',
+      font_family: 'Plus Jakarta Sans',
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+
+    // Render function to update UI based on config
+    async function onConfigChange(cfg) {
+      config = { ...defaultConfig, ...cfg };
+      
+      // Update text content
+      document.getElementById('hero-title').innerHTML = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('why-title').textContent = config.why_title || defaultConfig.why_title;
+      document.getElementById('tech-title').textContent = config.tech_title || defaultConfig.tech_title;
+      document.getElementById('results-title').textContent = config.results_title || defaultConfig.results_title;
+
+      // Update colors
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryTextColor = config.secondary_text_color || defaultConfig.secondary_text_color;
+
+      document.getElementById('app-wrapper').style.backgroundColor = bgColor;
+
+      // Update fonts
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      
+      document.body.style.fontFamily = `${fontFamily}, sans-serif`;
+      document.querySelectorAll('h1').forEach(el => el.style.fontSize = `${baseSize * 3}px`);
+      document.querySelectorAll('h2').forEach(el => el.style.fontSize = `${baseSize * 2.25}px`);
+      document.querySelectorAll('h3').forEach(el => el.style.fontSize = `${baseSize * 1.25}px`);
+      document.querySelectorAll('p').forEach(el => {
+        if (!el.closest('.text-xs') && !el.closest('.text-sm')) {
+          el.style.fontSize = `${baseSize}px`;
+        }
+      });
+    }
+
+    // Map config to capabilities for Canva editor
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => { cfg.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+          },
+          {
+            get: () => cfg.surface_color || defaultConfig.surface_color,
+            set: (value) => { cfg.surface_color = value; window.elementSdk.setConfig({ surface_color: value }); }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => { cfg.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+          },
+          {
+            get: () => cfg.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => { cfg.primary_action_color = value; window.elementSdk.setConfig({ primary_action_color: value }); }
+          },
+          {
+            get: () => cfg.secondary_text_color || defaultConfig.secondary_text_color,
+            set: (value) => { cfg.secondary_text_color = value; window.elementSdk.setConfig({ secondary_text_color: value }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => cfg.font_family || defaultConfig.font_family,
+          set: (value) => { cfg.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
+        },
+        fontSizeable: {
+          get: () => cfg.font_size || defaultConfig.font_size,
+          set: (value) => { cfg.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
+        }
+      };
+    }
+
+    // Map config to edit panel values
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['hero_title', cfg.hero_title || defaultConfig.hero_title],
+        ['hero_subtitle', cfg.hero_subtitle || defaultConfig.hero_subtitle],
+        ['why_title', cfg.why_title || defaultConfig.why_title],
+        ['tech_title', cfg.tech_title || defaultConfig.tech_title],
+        ['results_title', cfg.results_title || defaultConfig.results_title]
+      ]);
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    } else {
+      // Fallback for preview
+      onConfigChange(defaultConfig);
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c60b7ec548a21e6',t:'MTc2OTc3MzQ3OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
